@@ -1,0 +1,11 @@
+{% extends "parcels/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <section class="panel error">
+    <strong>{{ status }}</strong>
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+    {% if show_search %}{% include "parcels/search.html" %}{% endif %}
+    <a class="back link" href="{% url 'parcels:home' %}"><svg><use href="#arrow"/></svg>На головну</a>
+  </section>
+{% endblock %}

@@ -1,0 +1,5 @@
+<form class="search" action="{% url 'parcels:search' %}" method="get" role="search">
+  <svg><use href="#scan"/></svg>
+  <input type="text" name="number" value="{{ number }}" placeholder="Введіть трек-номер" aria-label="Трек-номер" autocomplete="off" spellcheck="false" required>
+  <button class="button" type="submit"><svg><use href="#search"/></svg>Знайти</button>
+</form>

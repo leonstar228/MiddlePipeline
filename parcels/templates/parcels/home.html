@@ -1,0 +1,16 @@
+{% extends "parcels/base.html" %}
+{% block content %}
+  <section class="hero">
+    <div class="intro">
+      <h1>Відстежити посилку</h1>
+      <p>Дізнайтеся статус і маршрут вашого відправлення</p>
+      {% include "parcels/search.html" %}
+      {% if parcels %}<div class="example">Наприклад, <button type="button" data-example>{{ parcels.0.tracking_number }}</button></div>{% endif %}
+    </div>
+  </section>
+  <div class="heading">
+    <h2>Останні посилки</h2>
+    <a class="link" href="{% url 'parcels:list' %}">Усі посилки<svg><use href="#arrow"/></svg></a>
+  </div>
+  {% include "parcels/table.html" %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "parcels/base.html" %}
+{% block title %}Усі посилки{% endblock %}
+{% block content %}
+  <div class="list-header">
+    <h1>Усі посилки</h1>
+    {% include "parcels/search.html" %}
+  </div>
+  <div class="filters">
+    <a href="?" {% if not status %}aria-current="true"{% endif %}>Усі</a>
+    {% for value,label in statuses %}
+      <a href="?status={{ value }}" {% if value == status %}aria-current="true"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </div>
+  {% include "parcels/table.html" %}
+  {% if parcels.has_other_pages %}
+    <div class="heading">
+      {% if parcels.has_previous %}<a href="?status={{ status }}&amp;page={{ parcels.previous_page_number }}">Назад</a>{% endif %}
+      <span>{{ parcels.number }} / {{ parcels.paginator.num_pages }}</span>
+      {% if parcels.has_next %}<a href="?status={{ status }}&amp;page={{ parcels.next_page_number }}">Далі</a>{% endif %}
+    </div>
+  {% endif %}
+{% endblock %}

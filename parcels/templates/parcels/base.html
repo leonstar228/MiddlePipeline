@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Відстеження посилок{% endblock %} · ParcelFlow</title>
+  <link rel="icon" href="{% static 'parcels/logo.svg' %}">
+  <link rel="stylesheet" href="{% static 'parcels/style.css' %}">
+  <script defer src="{% static 'parcels/app.js' %}"></script>
+</head>
+<body>
+  {% include "parcels/icons.html" %}
+  <header>
+    <div class="container bar">
+      <a class="brand" href="{% url 'parcels:home' %}"><img src="{% static 'parcels/logo.svg' %}" alt="" width="44" height="42">ParcelFlow</a>
+      <nav aria-label="Навігація">
+        <a href="{% url 'parcels:home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}><svg><use href="#home"/></svg>Головна</a>
+        <a href="{% url 'parcels:list' %}" {% if request.resolver_match.url_name == 'list' %}aria-current="page"{% endif %}><svg><use href="#box"/></svg>Усі посилки</a>
+      </nav>
+      <div class="timing" hidden title="Час обробки запиту на сервері"><svg><use href="#timer"/></svg><span>Час обробки</span><b id="duration"></b></div>
+    </div>
+  </header>
+  <main class="container">{% block content %}{% endblock %}</main>
+  <div id="toast" role="status"></div>
+</body>
+</html>

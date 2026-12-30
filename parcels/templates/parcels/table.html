@@ -1,0 +1,24 @@
+<div class="panel">
+  {% if parcels %}
+    <table>
+      <thead>
+        <tr><th>Трек-номер</th><th>Маршрут</th><th>Статус</th><th>Оновлено</th><th aria-label="Деталі"></th></tr>
+      </thead>
+      <tbody>
+        {% for parcel in parcels %}
+          <tr>
+            <td><div class="number">
+              <span class="box-icon"><svg><use href="#box"/></svg></span>
+              <a href="{{ parcel.get_absolute_url }}">{{ parcel.tracking_number }}</a>
+              {% include "parcels/copy.html" %}
+            </div></td>
+            <td><div class="route">{{ parcel.origin }}<svg><use href="#arrow"/></svg>{{ parcel.destination }}</div></td>
+            <td>{% include "parcels/status.html" %}</td>
+            <td><time datetime="{{ parcel.updated_at|date:'c' }}">{{ parcel.updated_at|date:"d.m.Y" }}<span>{{ parcel.updated_at|date:"H:i" }}</span></time></td>
+            <td><svg><use href="#right"/></svg></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}<p class="empty">Посилок поки немає.</p>{% endif %}
+</div>

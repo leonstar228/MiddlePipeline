@@ -1,0 +1,21 @@
+{% extends "parcels/base.html" %}
+{% block title %}Посилка {{ parcel.tracking_number }}{% endblock %}
+{% block content %}
+  <a class="back link" href="{% url 'parcels:list' %}"><svg><use href="#arrow"/></svg>Усі посилки</a>
+  <article class="panel details">
+    <div class="heading">
+      <div class="number"><h1>{{ parcel.tracking_number }}</h1>{% include "parcels/copy.html" %}</div>
+      {% include "parcels/status.html" %}
+    </div>
+    <h2 class="route">{{ parcel.origin }}<svg><use href="#arrow"/></svg>{{ parcel.destination }}</h2>
+    <ol class="steps">
+      {% for label, reached in steps %}<li class="{% if reached %}done{% endif %}">{{ label }}</li>{% endfor %}
+    </ol>
+    <dl>
+      <div><dt>Вага</dt><dd>{{ parcel.weight_kg|floatformat:"-3" }} кг</dd></div>
+      <div><dt>Створено</dt><dd>{{ parcel.created_at|date:"d.m.Y, H:i" }}</dd></div>
+      <div><dt>Оновлено</dt><dd>{{ parcel.updated_at|date:"d.m.Y, H:i" }}</dd></div>
+      <div><dt>Планова доставка</dt><dd>{{ parcel.estimated_delivery|date:"d.m.Y"|default:"Уточнюється" }}</dd></div>
+    </dl>
+  </article>
+{% endblock %}
